@@ -33,4 +33,5 @@ jobs:
 
       - name: Test
         run: |
+          gem install google-protobuf -v 4.37.0.rc.3 -- -- --with-cflags=-Wno-error=incompatible-pointer-types
           gem install sass-embedded
