@@ -19,25 +19,18 @@ jobs:
       matrix:
         os:
           - windows-latest
+          - windows-11-arm
         ruby-version:
-          - mswin
+          - mswin-4.0
 
     steps:
 
       - name: Setup ruby
         if: matrix.ruby-version
-        uses: ruby/setup-ruby@v1.339.0
+        uses: ruby/setup-ruby
         with:
           ruby-version: ${{ matrix.ruby-version }}
 
-      - name: Setup vcpkg
-        run: |
-          echo @"
-          INCLUDE=${env:VCPKG_INSTALLATION_ROOT}\installed\x64-windows\include;${env:INCLUDE}
-          LIB=${env:VCPKG_INSTALLATION_ROOT}\installed\x64-windows\lib;${env:LIB}
-          PKG_CONFIG=${env:VCPKG_INSTALLATION_ROOT}\installed\x64-windows\tools\pkgconf\pkgconf.exe
-          "@ | Tee-Object -FilePath "${env:GITHUB_ENV}" -Append -Encoding UTF8
-
       - name: Test
         run: |
-          gem install --verbose fiddle
+          gem install sass-embedded
