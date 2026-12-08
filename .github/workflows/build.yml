@@ -27,7 +27,7 @@ jobs:
 
       - name: Setup ruby
         if: matrix.ruby-version
-        uses: ruby/setup-ruby
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby-version }}
 
