@@ -33,5 +33,5 @@ jobs:
 
       - name: Test
         run: |
-          gem install google-protobuf -v 4.37.0.rc.3
+          gem install google-protobuf -v 4.38.0.rc.1
           gem install sass-embedded
