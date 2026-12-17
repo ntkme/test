@@ -34,4 +34,5 @@ jobs:
       - name: Test
         run: |
           gem install google-protobuf -v 4.38.0.rc.1
-          gem install sass-embedded
+          gem install sass-embedded --ignore-dependencies
+          ruby -r sass-embedded -e 'puts Sass.info'
