@@ -21,7 +21,8 @@ jobs:
           - windows-latest
           - windows-11-arm
         ruby-version:
-          - mswin
+          - mswin-4.1
+          - 4.1
 
     steps:
 
